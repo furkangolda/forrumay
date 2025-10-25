@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Forrumay</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Poppins:wght@600&display=swap');
+  :root{
+    --bg1:#833ab4;--bg2:#c13584;--bg3:#e1306c;--bg4:#fd1d1d;--bg5:#f56040;--bg6:#f77737;--bg7:#fbd04a;
+  }
+  body{
+    margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 40% 40%,var(--bg1),var(--bg3),var(--bg6),#0a0a0a);
+    background-size:200% 200%;
+    animation:bgMove 35s ease-in-out infinite;
+    font-family:'Poppins',sans-serif;color:#fff;text-align:center;overflow:hidden;
+  }
+  @keyframes bgMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+
+  /* Arka plan ikonları (hafif bulanık, arkada kalır) */
+  .bg-icons{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    display:flex;flex-direction:column;justify-content:center;gap:2vmin;
+  }
+  .bg-row{
+    display:flex;gap:5vmin;width:220vw;opacity:.18;filter:blur(2.5px);
+    animation:scroll var(--t,45s) linear infinite;
+  }
+  .bg-row:nth-child(even){animation-direction:reverse;opacity:.12}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-110vw)}}
+  .bg-row span{font-size:min(8vmin,80px);opacity:.2}
+
+  /* Fırçalanmış metal Forrumay */
+  .brand{
+    font-family:'Montserrat',sans-serif;font-weight:900;
+    font-size:clamp(48px,10vw,120px);letter-spacing:.05em;line-height:1;
+    position:relative;padding:20px 60px;
+    color:transparent;
+    background:linear-gradient(180deg,#dcdcdc,#a0a0a0 40%,#5f5f5f 70%,#a8a8a8);
+    -webkit-background-clip:text;background-clip:text;
+    filter:drop-shadow(0 3px 3px rgba(0,0,0,.5)) drop-shadow(0 6px 10px rgba(0,0,0,.6));
+  }
+
+  /* Metal dokusu (fırçalanmış çelik çizgileri) */
+  .brand::after{
+    content:"";position:absolute;inset:0;
+    background-image:repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,0.08) 0px,
+      rgba(255,255,255,0.08) 1px,
+      rgba(0,0,0,0.08) 2px
+    );
+    background-size:3px 100%;
+    mix-blend-mode:overlay;opacity:.25;
+  }
+  .brand::before{
+    content:"";position:absolute;inset:0;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity:.12;mix-blend-mode:overlay;
+  }
+
+  h2{margin:1rem 0;font-weight:600;text-shadow:0 2px 10px #0008}
+  .links{display:flex;flex-direction:column;gap:8px}
+  .link-item{
+    font-weight:700;font-size:20px;background:rgba(255,255,255,0.08);
+    padding:.4em 1em;border-radius:10px;color:#ddd;user-select:none;
+  }
+</style>
+</head>
+<body>
+  <div class="bg-icons">
+    <div class="bg-row" style="--t:40s">
+      <span>⚙️</span><span>🔩</span><span>💡</span><span>🔌</span><span>🪛</span><span>📟</span><span>🔋</span><span>🧲</span>
+      <span>💾</span><span>🔧</span><span>🧰</span><span>📡</span>
+    </div>
+    <div class="bg-row" style="--t:55s">
+      <span>💡</span><span>🔩</span><span>⚙️</span><span>🔋</span><span>🪛</span><span>📡</span><span>🧲</span><span>🔌</span>
+      <span>📟</span><span>💾</span><span>🔧</span><span>🧰</span>
+    </div>
+  </div>
+
+  <div class="brand">Forrumay</div>
+
+  <h2>Hazırlanıyor…</h2>
+  <div class="links">
+    <div class="link-item">YouTube</div>
+    <div class="link-item">Instagram</div>
+    <div class="link-item">TikTok</div>
+  </div>
+</body>
+</html>
